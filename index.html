@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Keluarga Kita Selamanya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root{--pink:#ff69b4;--dark:#0f0c29;--glass:rgba(255,255,255,0.07);--border:rgba(255,105,180,0.3)}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:#fff;min-height:100dvh;overflow-x:hidden}
+
+    .hamburger{position:fixed;top:15px;left:15px;width:56px;height:56px;background:var(--pink);border-radius:16px;display:grid;place-items:center;font-size:1.8rem;z-index:3000;cursor:pointer;box-shadow:0 10px 30px rgba(255,105,180,0.5);transition:.3s}
+    .hamburger:active{transform:scale(0.92)}
+
+    .sidebar{position:fixed;top:0;left:-100%;width:300px;height:100dvh;background:rgba(15,12,41,0.98);backdrop-filter:blur(20px);padding:100px 30px 50px;z-index:2000;transition:left .4s ease;border-right:4px solid var(--pink);box-shadow:10px 0 40px rgba(0,0,0,0.6)}
+    .sidebar.open{left:0}
+    .logo{font-family:'Dancing Script',cursive;font-size:3.3rem;text-align:center;color:var(--pink);text-shadow:0 0 30px var(--pink);margin-bottom:70px}
+    .nav-btn{display:block;width:100%;padding:20px 24px;margin:14px 0;background:var(--glass);border:2px solid var(--border);border-radius:18px;font-weight:800;font-size:1.45rem;color:#fff;text-decoration:none;text-align:center;letter-spacing:1px;transition:all .4s ease}
+    .nav-btn:hover,.nav-btn.active{background:var(--pink);transform:translateY(-6px);box-shadow:0 15px 35px rgba(255,105,180,0.5);border-color:#fff}
+
+    .main{padding:90px 20px 50px;min-height:100dvh}
+    section{display:none;opacity:0;transition:opacity .7s ease}
+    section.active{display:block;opacity:1}
+    h2{font-size:2.7rem;text-align:center;margin:10px 0 50px;background:linear-gradient(90deg,#ff69b4,#ffb3d1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900}
+
+    .family-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px;padding:20px 0}
+    .family-card{background:var(--glass);border-radius:26px;overflow:hidden;cursor:pointer;transition:all .4s;border:2px solid var(--border);backdrop-filter:blur(12px)}
+    .family-card:hover{transform:translateY(-18px) scale(1.05);box-shadow:0 30px 60px rgba(255,105,180,0.5);border-color:var(--pink)}
+    .family-card img{width:100%;height:280px;object-fit:cover}
+    .family-card h3{padding:18px;text-align:center;background:rgba(0,0,0,0.6);font-size:1.3rem;font-weight:800}
+
+    .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+    .gallery img{width:100%;height:340px;object-fit:cover;border-radius:26px;cursor:pointer;box-shadow:0 15px 40px rgba(0,0,0,0.6);transition:.4s}
+    .gallery img:hover{transform:scale(1.05)}
+
+    .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:30px;padding:20px 0}
+    .video-card{background:var(--glass);border-radius:26px;overflow:hidden;backdrop-filter:blur(15px);box-shadow:0 15px 40px rgba(0,0,0,0.4)}
+    .video-card iframe{width:100%;height:400px;border:none;border-radius:24px 24px 0 0}
+    .video-card h3{padding:20px;text-align:center;font-size:1.35rem;font-weight:800}
+
+    .modal{display:none;position:fixed;z-index:9999;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.98);align-items:center;justify-content:center;padding:20px}
+    .modal-content{background:linear-gradient(135deg,#1a162e,#2d1b3a);max-width:560px;width:94%;border-radius:32px;overflow:hidden;box-shadow:0 0 90px rgba(255,105,180,0.9);animation:zoom .6s ease}
+    @keyframes zoom{from{transform:scale(0.6)}to{transform:scale(1)}}
+    .modal img{width:100%;height:420px;object-fit:cover}
+    .modal-text{padding:35px;text-align:center}
+    .modal-text h2{font-size:2.3rem;color:var(--pink);margin-bottom:15px}
+    .modal-text p{font-size:1.3rem;line-height:1.8}
+    .close{position:absolute;top:20px;right:30px;font-size:4rem;color:var(--pink);cursor:pointer}
+
+    footer{text-align:center;padding:90px 20px 40px;font-size:1.2rem;opacity:0.9}
+
+    @media (max-width:768px){
+      .hamburger{top:12px;left:12px;width:52px;height:52px;font-size:1.7rem;border-radius:14px}
+      .sidebar{width:100%;padding:90px 40px 50px}
+      .nav-btn{font-size:1.55rem;padding:22px 20px;margin:16px 0}
+      h2{font-size:2.4rem}
+      .family-grid{grid-template-columns:repeat(2,1fr);gap:24px}
+      .family-card img{height:250px}
+      .gallery{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+      .gallery img{height:240px}
+      .video-card iframe{height:300px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open')">Menu</div>
+
+  <div class="sidebar">
+    <div class="logo">Keluarga</div>
+    <a href="#" class="nav-btn active" onclick="show('home');closeMenu()">HOME</a>
+    <a href="#" class="nav-btn" onclick="show('datadiri');closeMenu()">DATA DIRI</a>
+    <a href="#" class="nav-btn" onclick="show('foto');closeMenu()">FOTO</a>
+    <a href="#" class="nav-btn" onclick="show('video');closeMenu()">VIDEO</a>
+  </div>
+
+  <div class="main">
+
+    <section id="home" class="active">
+      <img src="assets/images/a1.jpg" style="width:100%;border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,0.7)" alt="Keluarga">
+      <h2>Selamat Datang Keluarga Tercinta</h2>
+    </section>
+
+    <!-- DATA DIRI 17 ORANG -->
+    <section id="datadiri">
+      <h2>DATA DIRI KELUARGA</h2>
+      <div class="family-grid">
+        <div class="family-card" onclick="openModal('Frans','assets/images/frans.jpg','Frans — Kepala keluarga tercinta')">
+          <img src="assets/images/frans.jpg" alt="Frans"><h3>FRANS</h3>
+        </div>
+        <div class="family-card" onclick="openModal('Linggom','assets/images/linggom.jpg','Linggom — Ayah hebat & pelindung')">
+          <img src="assets/images/linggom.jpg" alt="Linggom"><h3>LINGGOM</h3>
+        </div>
+        <div class="family-card" onclick="openModal('Naomi','assets/images/naomi.jpg','Naomi — Putri cantik & pintar')">
+          <img src="assets/images/naomi.jpg" alt="Naomi"><h3>NAOMI</h3>
+        </div>
+        <div class="family-card" onclick="openModal('Grace','assets/images/grace.jpg','Grace — Penuh kasih & ramah')">
+          <img src="assets/images/grace.jpg" alt="Grace"><h3>GRACE</h3>
+        </div>
+        <div class="family-card" onclick="openModal('Tino','assets/images/tino.jpg','Tino — Paling rajin & disiplin')">
+          <img src="assets/images/tino.jpg" alt="Tino"><h3>TINO</h3>
+        </div>
+        <div class="family-card" onclick="openModal('Martin','assets/images/martin.jpg','Martin — Humornya bikin ngakak')">
+          <img src="assets/images/martin.jpg" alt="Martin"><h3>MARTIN</h3>
+        </div>
+        <div class="family-card" onclick="openModal('Angel','assets/images/angel.jpg','Angel — Malaikat kecil keluarga')">
+          <img src="assets/images/angel.jpg" alt="Angel"><h3>ANGEL</h3>
+        </div>
+        <div class="family-card" onclick="openModal('Tina','assets/images/tina.jpg','Tina — Selalu ceria & penyayang')">
+          <img src="assets/images/tina.jpg" alt="Tina"><h3>TINA</h3>
+        </div>
+        <div class="family-card" onclick="openModal('Lisete','assets/images/lisete.jpg','Lisete — Paling jago masak')">
+          <img src="assets/images/lisete.jpg" alt="Lisete"><h3>LISETE</h3>
+        </div>
+        <div class="family-card" onclick="openModal('Chelsi','assets/images/chelsi.jpg','Chelsi — Fashionista keluarga')">
+          <img src="assets/images/chelsi.jpg" alt="Chelsi"><h3>CHELSI</h3>
+        </div>
+        <div class="family-card" onclick="openModal('Gladies','assets/images/gladies.jpg','Gladies — Paling pendiam tapi baik')">
+          <img src="assets/images/gladies.jpg" alt="Gladies"><h3>GLADIES</h3>
+        </div>
+        <div class="family-card" onclick="openModal('Felix','assets/images/felix.jpg','Felix — Paling ganteng & cool')">
+          <img src="assets/images/felix.jpg" alt="Felix"><h3>FELIX</h3>
+        </div>
+        <div class="family-card" onclick="openModal('Willy','assets/images/willy.jpg','Willy — Tukang bantu semua orang')">
+          <img src="assets/images/willy.jpg" alt="Willy"><h3>WILLY</h3>
+        </div>
+        <div class="family-card" onclick="openModal('Mesakh','assets/images/mesakh.jpg','Mesakh — Paling rajin ibadah')">
+          <img src="assets/images/mesakh.jpg" alt="Mesakh"><h3>MESAKH</h3>
+        </div>
+        <div class="family-card" onclick="openModal('Indah','assets/images/indah.jpg','Indah — Namanya sesuai hatinya')">
+          <img src="assets/images/indah.jpg" alt="Indah"><h3>INDAH</h3>
+        </div>
+        <div class="family-card" onclick="openModal('Cinta','assets/images/cinta.jpg','Cinta — Penuh kasih sayang')">
+          <img src="assets/images/cinta.jpg" alt="Cinta"><h3>CINTA</h3>
+        </div>
+        <div class="family-card" onclick="openModal('Jio','assets/images/jio.jpg','Jio — Bungsu paling manja & lucu')">
+          <img src="assets/images/jio.jpg" alt="Jio"><h3>JIO</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERI FOTO A1-A20 -->
+    <section id="foto">
+      <h2>GALERI FOTO KENANGAN</h2>
+      <div class="gallery">
+        <img src="assets/images/a1.jpg"   onclick="openImg(this)" alt="A1">
+        <img src="assets/images/a2.jpg"   onclick="openImg(this)" alt="A2">
+        <img src="assets/images/a3.jpg"   onclick="openImg(this)" alt="A3">
+        <img src="assets/images/a4.jpg"   onclick="openImg(this)" alt="A4">
+        <img src="assets/images/a5.jpg"   onclick="openImg(this)" alt="A5">
+        <img src="assets/images/a6.jpg"   onclick="openImg(this)" alt="A6">
+        <img src="assets/images/a7.jpg"   onclick="openImg(this)" alt="A7">
+        <img src="assets/images/a8.jpg"   onclick="openImg(this)" alt="A8">
+        <img src="assets/images/a9.jpg"   onclick="openImg(this)" alt="A9">
+        <img src="assets/images/a10.jpg"  onclick="openImg(this)" alt="A10">
+        <img src="assets/images/a11.jpg"  onclick="openImg(this)" alt="A11">
+        <img src="assets/images/a12.jpg"  onclick="openImg(this)" alt="A12">
+        <img src="assets/images/a13.jpg"  onclick="openImg(this)" alt="A13">
+        <img src="assets/images/a14.jpg"  onclick="openImg(this)" alt="A14">
+        <img src="assets/images/a15.jpg"  onclick="openImg(this)" alt="A15">
+        <img src="assets/images/a16.jpg"  onclick="openImg(this)" alt="A16">
+        <img src="assets/images/a17.jpg"  onclick="openImg(this)" alt="A17">
+        <img src="assets/images/a18.jpg"  onclick="openImg(this)" alt="A18">
+        <img src="assets/images/a19.jpg"  onclick="openImg(this)" alt="A19">
+        <img src="assets/images/a20.jpg"  onclick="openImg(this)" alt="A20">
+      </div>
+    </section>
+
+    <!-- VIDEO DARI GOOGLE DRIVE - SUDAH JALAN! -->
+    <section id="video">
+      <h2>VIDEO KENANGAN</h2>
+      <div class="video-grid">
+        <div class="video-card">
+          <iframe src="https://drive.google.com/file/d/1GxihwKwh3stTZIS8zqyU3k_LmQ4c0LF1/preview" 
+                  allow="autoplay; encrypted-media" 
+                  allowfullscreen></iframe>
+          <h3>Video Keluarga - 2025</h3>
+        </div>
+
+        <!-- Tambah video lain tinggal copy blok ini -->
+        <!-- 
+        <div class="video-card">
+          <iframe src="https://drive.google.com/file/d/ID_VIDEO_LAIN/preview" allowfullscreen></iframe>
+          <h3>Judul Video Lain</h3>
+        </div>
+        -->
+
+      </div>
+    </section>
+
+    <footer><p>Dibuat dengan penuh cinta • 2025</p></footer>
+  </div>
+
+  <div class="modal" id="modal" onclick="this.style.display='none'">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <span class="close" onclick="document.getElementById('modal').style.display='none'">×</span>
+      <img id="modal-img" src="" alt="">
+      <div class="modal-text">
+        <h2 id="modal-name">Nama</h2>
+        <p id="modal-desc">Deskripsi</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function show(id){
+      document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+    function closeMenu(){document.querySelector('.sidebar').classList.remove('open')}
+    function openModal(n,i,d){
+      document.getElementById('modal-name').textContent=n;
+      document.getElementById('modal-img').src=i;
+      document.getElementById('modal-desc').textContent=d;
+      document.getElementById('modal').style.display='flex';
+    }
+    function openImg(e){
+      document.getElementById('modal-img').src=e.src;
+      document.getElementById('modal').style.display='flex';
+    }
+  </script>
+</body>
+</html>
